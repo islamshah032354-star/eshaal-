@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Eshaal 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Nunito',sans-serif;background:#fff0f3;min-height:100vh;overflow-x:hidden;position:relative}
+.screen{display:none;min-height:100vh;width:100%;align-items:center;justify-content:center;flex-direction:column;padding:20px;animation:fadeIn .8s ease}
+.screen.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floatUp{0%{transform:translateY(100vh) scale(.5);opacity:0}10%{opacity:.9}90%{opacity:.7}100%{transform:translateY(-120px) scale(1.1) rotate(15deg);opacity:0}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.3)}28%{transform:scale(1)}42%{transform:scale(1.2)}70%{transform:scale(1)}}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.particle{position:absolute;font-size:18px;animation:floatUp linear infinite;user-select:none}
+.card{background:white;border-radius:28px;padding:36px 32px;max-width:460px;width:100%;box-shadow:0 8px 40px rgba(220,60,100,.13);position:relative;z-index:1;text-align:center}
+.title-script{font-family:'Dancing Script',cursive;color:#c2185b;font-size:2.4rem;line-height:1.2;margin-bottom:8px}
+.body-text{color:#555;font-size:1rem;line-height:1.75;margin-bottom:20px}
+.btn-open{background:linear-gradient(135deg,#f06292,#c2185b);color:white;border:none;border-radius:50px;padding:14px 40px;font-size:1.05rem;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;box-shadow:0 4px 18px rgba(194,24,91,.35);transition:transform .18s,box-shadow .18s}
+.btn-open:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 8px 28px rgba(194,24,91,.45)}
+.heart-big{font-size:72px;animation:heartbeat 1.4s ease-in-out infinite;display:block;margin-bottom:16px;line-height:1}
+.envelope{font-size:80px;animation:wiggle 1.8s ease-in-out infinite;display:block;margin-bottom:16px}
+.btn-yes{background:linear-gradient(135deg,#f48fb1,#c2185b);color:white;border:none;border-radius:50px;padding:15px 42px;font-size:1.1rem;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;animation:pulse 1.4s ease-in-out infinite;box-shadow:0 4px 22px rgba(194,24,91,.4);transition:transform .12s}
+.btn-yes:active{transform:scale(.95)}
+.btn-no{background:white;color:#e57399;border:2px solid #f48fb1;border-radius:50px;padding:13px 34px;font-size:1rem;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;position:fixed;transition:none;z-index:999;user-select:none;box-shadow:0 2px 10px rgba(244,143,177,.2)}
+.hint{color:#f48fb1;font-size:.82rem;font-weight:600;margin-top:14px;min-height:20px;animation:fadeIn .4s ease}
+.btn-row{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:24px;position:relative;z-index:1}
+.divider{width:50px;height:3px;background:linear-gradient(90deg,#f48fb1,#c2185b);border-radius:4px;margin:18px auto}
+.final-emoji{font-size:60px;animation:heartbeat 1.2s infinite;margin-bottom:12px;display:block}
+.gradient-text{background:linear-gradient(135deg,#f06292,#c2185b,#ad1457);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.step-dot{width:8px;height:8px;border-radius:50%;background:#f8bbd0;display:inline-block;margin:0 4px;transition:background .3s}
+.step-dot.active{background:#c2185b}
+.dots{margin-bottom:22px}
+.message-box{background:linear-gradient(135deg,#fff0f5,#fce4ec);border-radius:18px;padding:20px 22px;margin:12px 0;border-left:4px solid #f48fb1;text-align:left}
+.message-box p{color:#555;font-size:.95rem;line-height:1.7}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+
+<!-- Screen 1: Welcome -->
+<div class="screen active" id="screen1">
+  <div class="card">
+    <div class="dots">
+      <span class="step-dot active"></span><span class="step-dot"></span><span class="step-dot"></span>
+    </div>
+    <span class="envelope">💌</span>
+    <h1 class="title-script">Hello, Eshaal...</h1>
+    <div class="divider"></div>
+    <p class="body-text">I made something special,<br>just for you. 🌸</p>
+    <p style="color:#aaa;font-size:.88rem;margin-bottom:24px">This will only take a moment — and I promise it's worth it ✨</p>
+    <button class="btn-open" onclick="goTo(2)">Open for Me &nbsp;💝</button>
+  </div>
+</div>
+
+<!-- Screen 2: Sweet Message -->
+<div class="screen" id="screen2">
+  <div class="card">
+    <div class="dots">
+      <span class="step-dot"></span><span class="step-dot active"></span><span class="step-dot"></span>
+    </div>
+    <span class="heart-big">❤️</span>
+    <h1 class="title-script gradient-text">A little note for you</h1>
+    <div class="divider"></div>
+    <div class="message-box">
+      <p>There's something about you, Eshaal — the way you light up a room without even trying, the way you make everything feel a little more beautiful.</p>
+    </div>
+    <div class="message-box" style="margin-top:10px;border-left-color:#c2185b">
+      <p>I've been carrying this feeling for a while now, and I think it's time I finally said it — with all the courage I have. 🌹</p>
+    </div>
+    <p style="color:#e57399;font-size:.9rem;margin:16px 0 0">Are you ready for what's next?</p>
+    <button class="btn-open" style="margin-top:18px" onclick="goTo(3)">I'm ready 💫</button>
+  </div>
+</div>
+
+<!-- Screen 3: The Big Question -->
+<div class="screen" id="screen3">
+  <div class="card" style="padding-bottom:28px">
+    <div class="dots">
+      <span class="step-dot"></span><span class="step-dot"></span><span class="step-dot active"></span>
+    </div>
+    <span style="font-size:68px;display:block;margin-bottom:12px;animation:heartbeat 1.3s infinite">🌹</span>
+    <h1 class="title-script gradient-text" style="font-size:2rem;margin-bottom:6px">Will you be my girlfriend,</h1>
+    <h1 class="title-script" style="font-size:2.5rem;color:#c2185b;margin-bottom:4px">Eshaal? 💕</h1>
+    <div class="divider"></div>
+    <p class="body-text" style="margin-bottom:8px">You deserve all the love in the world, and I want to be the one who gives it to you.</p>
+    <div class="btn-row" id="btnRow">
+      <button class="btn-yes" onclick="sayYes()">YES &nbsp;💖</button>
+    </div>
+    <p class="hint" id="hint"></p>
+  </div>
+  <button class="btn-no" id="noBtn" onclick="runAway()" onmouseenter="runAway()">NO 🙈</button>
+</div>
+
+<!-- Screen 4: Celebration -->
+<div class="screen" id="screen4">
+  <div class="card">
+    <span class="final-emoji">🎉</span>
+    <h1 class="title-script gradient-text" style="font-size:2.2rem">Yay, Eshaal!</h1>
+    <div class="divider"></div>
+    <p class="body-text">You just made me the <strong style="color:#c2185b">happiest person</strong> in the whole world! ❤️</p>
+    <p class="body-text">I promise to make you smile every single day, to be there through every high and low, and to cherish every moment with you. 🌸</p>
+    <p style="font-family:'Dancing Script',cursive;color:#c2185b;font-size:1.4rem;margin-top:8px">You & me, always. 💞</p>
+    <div style="margin-top:20px;font-size:2rem;animation:wiggle 1s ease-in-out infinite">🌹💕🌟💕🌹</div>
+  </div>
+</div>
+
+<script>
+const hints = [
+  "Psst… that button keeps running away 🙈",
+  "It knows you shouldn't click it! 😜",
+  "The YES button is much more fun! 💖",
+  "Try as you might, it won't let you! 😂",
+  "Some buttons have good taste 😉",
+  "It's basically impossible to click NO 🌸"
+];
+let noCount = 0;
+let noBtn;
+
+function initParticles() {
+  const container = document.getElementById('particles');
+  const emojis = ['💕','🌸','✨','💖','🌹','💫','❤️','🌷','⭐','💝'];
+  for (let i = 0; i < 22; i++) {
+    const el = document.createElement('div');
+    el.className = 'particle';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.animationDuration = (5 + Math.random() * 9) + 's';
+    el.style.animationDelay = (Math.random() * 8) + 's';
+    el.style.fontSize = (12 + Math.random() * 14) + 'px';
+    el.style.opacity = (.4 + Math.random() * .5).toString();
+    container.appendChild(el);
+  }
+}
+
+function goTo(screen) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen' + screen).classList.add('active');
+  if (screen === 3) placeNoBtn();
+}
+
+function placeNoBtn() {
+  noBtn = document.getElementById('noBtn');
+  noBtn.style.display = 'block';
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const bw = 130, bh = 52;
+  noBtn.style.left = Math.min(Math.max(Math.random() * (vw - bw), 10), vw - bw - 10) + 'px';
+  noBtn.style.top = Math.min(Math.max(Math.random() * (vh - bh), 10), vh - bh - 10) + 'px';
+}
+
+function runAway() {
+  noCount++;
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const bw = 130, bh = 52;
+  let nx, ny;
+  do {
+    nx = Math.random() * (vw - bw);
+    ny = Math.random() * (vh - bh);
+  } while (Math.abs(nx - parseInt(noBtn.style.left)) < 80 && Math.abs(ny - parseInt(noBtn.style.top)) < 80);
+  noBtn.style.left = Math.max(10, Math.min(nx, vw - bw - 10)) + 'px';
+  noBtn.style.top = Math.max(10, Math.min(ny, vh - bh - 10)) + 'px';
+  if (noCount >= 2) {
+    const hint = document.getElementById('hint');
+    hint.textContent = hints[Math.min(noCount - 2, hints.length - 1)];
+  }
+}
+
+function sayYes() {
+  noBtn = document.getElementById('noBtn');
+  if (noBtn) noBtn.style.display = 'none';
+  goTo(4);
+  setTimeout(() => {
+    const duration = 5000, end = Date.now() + duration;
+    const colors = ['#f06292','#c2185b','#f48fb1','#fff','#ff4081','#ff80ab','#fce4ec'];
+    (function frame() {
+      confetti({ particleCount: 5, angle: 60, spread: 70, origin: {x:0}, colors });
+      confetti({ particleCount: 5, angle: 120, spread: 70, origin: {x:1}, colors });
+      if (Date.now() < end) requestAnimationFrame(frame);
+    })();
+    confetti({ particleCount: 120, spread: 100, origin: {y:.6}, colors, scalar: 1.2 });
+  }, 400);
+}
+
+initParticles();
+</script>
+</body>
+</html>
